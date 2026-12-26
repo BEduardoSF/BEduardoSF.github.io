@@ -1,0 +1,55 @@
+/* Pantalla táctil. En ordenador no cambia nada: los botones − / + quedan ocultos. */
+.paso { display: flex; gap: 6px; }
+.paso input { min-width: 0; flex: 1; }
+.paso button { display: none; }
+body.grabando .tabs { pointer-events: none; opacity: .4; }
+
+@media (hover: none) {
+  .note:hover .halo { opacity: 0; }
+  .note.sel:hover .halo, .note.playing:hover .halo { opacity: 1; }
+}
+
+@media (pointer: coarse) {
+  button, label, select { touch-action: manipulation; }
+  button { user-select: none; -webkit-user-select: none; }
+  .tab, .tab.stage, .btn, .seg button, .campo input[type=number], .campo select { min-height: 44px; }
+  .campo input[type=number], .campo select { font-size: 16px; }
+  .campo.check { min-height: 44px; }
+  .campo.check input { width: 24px; height: 24px; flex: none; }
+  .paso button { display: block; flex: none; width: 44px; min-height: 44px; padding: 0; font-size: 20px; }
+  .paso input { text-align: center; padding-inline: 4px; }
+  .paso input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .paso input { -moz-appearance: textfield; appearance: textfield; }
+}
+
+/* Tableta en horizontal: todo cabe en la pantalla y cada columna se desplaza por separado. */
+@media (pointer: coarse) and (orientation: landscape) {
+  body { height: 100vh; height: 100dvh; overflow: hidden; padding: 6px 8px; }
+  .wrap.wide { height: 100%; max-width: none; gap: 6px; }
+  header { display: none; }
+  .conexion { padding: 2px 10px; }
+  .estados { flex-wrap: nowrap; gap: 16px; }
+  .estados > div { min-width: 0; line-height: 1.25; }
+  #detail:empty { display: none; }
+  .tabs { gap: 6px; }
+  .tabrow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  .tabrow .tab { flex: none; white-space: nowrap; }
+  .pendnote { padding: 6px 10px; }
+  .studio { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); gap: 8px; align-items: stretch; }
+  .col-score, .col-rec { min-height: 0; overflow-y: auto; overscroll-behavior: contain; gap: 6px; }
+  .col-rec { position: static; max-height: none; }
+  .col-score > *, .col-rec > * { flex: none; }
+  .toolbar { gap: 8px; }
+  .legend { display: none; }
+  .piece-meta { padding-top: 6px; }
+  .piece-meta h2 { font-size: 1.15rem; }
+  .panel.rec { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .panel.rec h2, .panel.rec > .hint { display: none; }
+  .campos div.campo, .campos .campo:has(#recMano) { grid-column: 1 / -1; }
+  .panel.rec .acciones { order: -2; flex-wrap: nowrap; }
+  .panel.rec .acciones .btn { flex: 1; min-width: 0; padding-inline: 8px; }
+  .panel.rec .status { order: -1; }
+  .panel.resultado, #sumPanel { padding: 8px; }
+  /* Mientras se graba, la partitura gana el sitio de las pestañas y los consejos. */
+  body.grabando .tabs, body.grabando .piece-tip { display: none; }
+}

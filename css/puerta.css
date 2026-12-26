@@ -1,0 +1,6 @@
+/* Pantalla de bloqueo (ver js/puerta.js). Mientras <html> tenga la clase «bloqueado», la app no se ve. */
+html.bloqueado .wrap { display: none !important; }
+.puerta { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.puerta p { margin: 0; color: var(--muted); }
+.puerta .puntos { min-height: 1.5em; font-size: 22px; letter-spacing: 4px; color: var(--ink); max-width: 90vw; word-break: break-all; }
+.puerta .btn { min-height: 44px; }

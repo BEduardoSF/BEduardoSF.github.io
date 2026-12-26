@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es" class="bloqueado"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<title>Estudio de piano</title>
+<link rel="stylesheet" href="css/atril-base.css">
+<link rel="stylesheet" href="css/estudio.css">
+<link rel="stylesheet" href="css/tactil.css">
+<link rel="stylesheet" href="css/puerta.css">
+</head><body>
+<div class="wrap wide">
+  <header>
+    <h1>Estudio de piano</h1>
+    <p class="lede">Elige la pieza, lee la partitura con su digitación y graba en la misma pantalla. Cada grabación se compara con la partitura y te devuelve un resumen para pegar en el chat.</p>
+  </header>
+
+  <section class="panel conexion" aria-label="Conexión del teclado">
+    <div class="estados">
+      <div><span class="lbl">Permiso</span><span id="stPerm" class="state">Sin pedir</span></div>
+      <div><span class="lbl">Teclado</span><span id="stDev" class="state">Sin detectar</span></div>
+      <div><span class="lbl">Estado</span><span id="stRec" class="state">En espera</span></div>
+      <button id="connect" class="btn" type="button">Conectar teclado</button>
+    </div>
+    <p id="detail" class="hint"></p>
+  </section>
+
+  <div class="tabs">
+    <div class="tabrow" role="tablist" id="stageTabs" aria-label="Etapas de la hoja de ruta"></div>
+    <div class="tabrow" role="tablist" id="pieceTabs" aria-label="Piezas de la etapa"></div>
+    <p class="pendnote" id="pendNote" hidden></p>
+  </div>
+
+  <div class="studio">
+    <div class="col-score">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Nombres de las notas" id="names">
+          <button type="button" data-mode="es" aria-pressed="true">Do Re Mi</button>
+          <button type="button" data-mode="en" aria-pressed="false">C D E</button>
+          <button type="button" data-mode="off" aria-pressed="false">Ocultar</button>
+        </div>
+        <button class="btn" id="fingBtn" type="button" aria-pressed="true" hidden>Digitación</button>
+        <div class="legend" aria-hidden="true"><span><i style="background:var(--rh)"></i>Mano derecha</span><span><i style="background:var(--lh)"></i>Mano izquierda</span></div>
+      </div>
+      <section class="panel" aria-label="Partitura">
+        <div class="piece-meta"><h2 id="pTitle"></h2><p id="pMeta"></p></div>
+        <p class="piece-tip" id="pTip"></p>
+        <p class="piece-tip fing-tip" id="pFing" hidden></p>
+        <div id="score"></div>
+      </section>
+    </div>
+
+    <aside class="col-rec" aria-label="Grabación">
+      <section class="panel rec">
+        <h2>Grabar y evaluar</h2>
+        <div class="campos">
+          <div class="campo"><label class="lbl" for="recTempo">Tempo (negra por minuto)</label><div class="paso"><button class="btn" type="button" data-de="recTempo" data-paso="-1" aria-label="Bajar tempo">−</button><input id="recTempo" type="number" min="20" max="220" value="60"><button class="btn" type="button" data-de="recTempo" data-paso="1" aria-label="Subir tempo">+</button></div></div>
+          <label class="campo"><span class="lbl">Mano</span><select id="recMano"></select></label>
+          <label class="campo"><span class="lbl">Vueltas</span>
+            <select id="recLaps"><option value="0" selected>Automático</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="campo check"><input id="recMetro" type="checkbox" checked><span>Con metrónomo (cuenta atrás de un compás)</span></label>
+          <label class="campo"><span class="lbl">Clic por</span>
+            <select id="recSub"><option value="2" selected>Corchea</option><option value="1">Negra</option></select></label>
+          <div class="campo"><label class="lbl" for="recOff">Compensación del sonido (ms)</label><div class="paso"><button class="btn" type="button" data-de="recOff" data-paso="-5" aria-label="Bajar compensación">−</button><input id="recOff" type="number" min="0" max="300" value="0"><button class="btn" type="button" data-de="recOff" data-paso="5" aria-label="Subir compensación">+</button></div></div>
+        </div>
+        <p class="hint">Con 0 se rellena sola con la latencia de tu salida de audio. Toca varias vueltas seguidas; si fallas, sigue.</p>
+        <div class="acciones">
+          <button id="recStart" class="btn play" type="button" disabled>Empezar</button>
+          <button id="recStop" class="btn" type="button" disabled>Terminar y analizar</button>
+        </div>
+        <p id="recMsg" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="res" class="panel resultado" aria-label="Resultado" hidden>
+        <h2 id="verdict" class="verdict"></h2>
+        <p id="verdictSub" class="hint"></p>
+        <div class="lbl">Por vuelta (positivo = detrás del clic)</div>
+        <div class="tabla"><table><thead><tr><th>Vuelta</th><th>Fallos</th><th>Tempo</th><th>Sesgo</th><th>Regularidad</th><th>Deriva</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="lbl">Por tipo de nota</div>
+        <div class="tabla"><table><thead><tr><th>Tipo</th><th>Notas</th><th>Sesgo</th><th>Regularidad</th></tr></thead><tbody id="cats"></tbody></table></div>
+        <div id="barsWrap"><div class="lbl">Por compás (media de todas las vueltas)</div>
+          <div class="tabla"><table><thead><tr><th>Compás</th><th>Notas</th><th>Sesgo</th></tr></thead><tbody id="barsT"></tbody></table></div></div>
+        <div class="lbl">Notas que más se salen de tu media</div>
+        <div class="tabla"><table><thead><tr><th>Compás</th><th>Pulso</th><th>Nota</th><th>Desvío</th><th>Veces</th></tr></thead><tbody id="worstT"></tbody></table></div>
+        <p id="vel" class="hint"></p>
+      </section>
+
+      <section id="sumPanel" class="panel" aria-label="Resumen" hidden>
+        <div class="lbl">Resumen para pegar en el chat</div>
+        <pre id="sum"></pre>
+        <div class="acciones"><button id="copy" class="btn play" type="button">Copiar resumen</button><button id="copyraw" class="btn" type="button">Copiar datos crudos</button></div>
+        <p id="copied" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script src="js/piezas.js"></script>
+<script src="js/modelo.js"></script>
+<script src="js/partitura.js"></script>
+<script src="js/evaluador.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/puerta.js"></script>
+<script src="js/pantalla.js"></script>
+<script src="js/tactil.js"></script>
+<script src="js/metronomo.js"></script>
+<script src="js/grabacion.js"></script>
+<script src="js/app.js"></script>
+</body></html>
