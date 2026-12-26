@@ -24,7 +24,10 @@ body.grabando .tabs { pointer-events: none; opacity: .4; }
 
 /* Tableta en horizontal: todo cabe en la pantalla y cada columna se desplaza por separado. */
 @media (pointer: coarse) and (orientation: landscape) {
-  body { height: 100vh; height: 100dvh; overflow: hidden; padding: 6px 8px; }
+  /* Márgenes seguros (cámara, esquinas, barra de gestos): van en el body y no en :root, para no sumar altura. */
+  :root { padding: 0; }
+  body { height: 100vh; height: 100dvh; overflow: hidden;
+    padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
   .wrap.wide { height: 100%; max-width: none; gap: 6px; }
   header { display: none; }
   .conexion { padding: 2px 10px; }

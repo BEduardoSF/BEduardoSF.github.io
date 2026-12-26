@@ -1,4 +1,6 @@
 /* Pantalla de bloqueo (ver js/puerta.js). Mientras <html> tenga la clase «bloqueado», la app no se ve. */
+/* Con viewport-fit=cover hay que apartarse de los bordes también a los lados. */
+body { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 html.bloqueado .wrap { display: none !important; }
 .puerta { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
 .puerta p { margin: 0; color: var(--muted); }

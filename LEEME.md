@@ -4,6 +4,10 @@ En el ordenador, abre `index.html` en Chrome o Edge (doble clic). En la tableta 
 Para entrar hay que tocar la secuencia secreta y esperar un momento; el dispositivo lo recuerda.
 Pulsa «Conectar teclado», elige la pieza y graba. Al terminar copia el resumen y pégalo en el chat.
 
+## Instalar en la tableta
+En Chrome, menú ⋮ → «Instalar app» (o «Añadir a pantalla de inicio»). Se abre a pantalla completa y en horizontal; sigue necesitando internet.
+`manifest.webmanifest` e `iconos/` son los archivos de la instalación.
+
 ## Cómo está organizado
 Cada archivo tiene una sola responsabilidad. Todo cuelga del objeto global `Estudio` (scripts normales, para que funcione desde `file://`).
 
